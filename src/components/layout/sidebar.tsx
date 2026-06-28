@@ -13,6 +13,7 @@ import {
   AlertTriangle,
   Copy,
   LogOut,
+  Plug,
 } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 import { signOut } from "@/lib/auth/client";
@@ -23,6 +24,7 @@ const navItems = [
   { href: "/upload", label: "Upload", icon: Upload },
   { href: "/documents", label: "Documents", icon: FileText },
   { href: "/review", label: "Review", icon: CheckSquare, badge: "review" },
+  { href: "/connectors", label: "Connectors", icon: Plug },
   { href: "/reports", label: "Reports", icon: BarChart3 },
   { href: "/chat", label: "AI Assistant", icon: MessageSquare },
   { href: "/settings", label: "Settings", icon: Settings },
