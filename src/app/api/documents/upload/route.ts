@@ -8,6 +8,7 @@ import { generateId } from "@/lib/utils/id";
 import { createHash } from "crypto";
 import path from "path";
 import fs from "fs/promises";
+import { extractDocument } from "@/lib/services/extraction";
 
 const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(process.cwd(), "data", "documents");
 
@@ -59,11 +60,20 @@ export async function POST(req: NextRequest) {
         updatedAt: new Date(),
       });
 
+      // Auto-trigger extraction if API key is available
+      const apiKey = req.headers.get("x-anthropic-key") || process.env.ANTHROPIC_API_KEY;
+      if (apiKey) {
+        extractDocument(id, apiKey).catch((err) =>
+          console.error(`Extraction failed for ${id}:`, err.message)
+        );
+      }
+
       return {
         id,
         filename: file.name,
         isDuplicate: existing.length > 0,
         duplicateOf: existing[0]?.originalFilename,
+        extracting: !!apiKey,
       };
     })
   );
